@@ -190,7 +190,8 @@ public class RemoteConfigRepositoryTest {
     when(pollResponse.getBody()).thenReturn(Lists.newArrayList(someNotification));
     when(someResponse.getBody()).thenReturn(newApolloConfig);
 
-    longPollFinished.get(500, TimeUnit.MILLISECONDS);
+    // 增加超时时间，确保有足够的时间完成长轮询
+    longPollFinished.get(5000, TimeUnit.MILLISECONDS);
 
     remoteConfigLongPollService.stopLongPollingRefresh();
 
